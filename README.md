@@ -43,19 +43,28 @@ To ensure business continuity, the database is deployed across **Multiple Availa
 ### 4. Connection & Data Verification
 Connected to the EC2 instance via SSH and established a secure connection to the private RDS endpoint:
 
-```bash
-mysql -h <your-rds-endpoint>.rds.amazonaws.com -P 3306 -u admin -p
-```
+sudo -i         
+sudo apt update        
+sudo apt upgrade -y    
+sudo apt install mysql-client
+mysql --version
+mysql -h endpoint -u admin -p
 
-Executed SQL queries to verify data persistence from the EC2 instance to the private RDS database:
-```sql
-CREATE DATABASE project_db;
-USE project_db;
-CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), role VARCHAR(50));
-INSERT INTO users (name, role) VALUES ('Cloud Admin', 'Architect');
-SELECT * FROM users;
----
+create database firstdb;
+SHOW DATABASES; -- display databases 
 
-## 💡 Key Takeaways & Future Improvements
-* **Lesson Learned:** Security Group chaining is far more scalable and secure than hardcoding IP addresses when connecting compute and database layers.
-* **Next Steps:** Automate this entire infrastructure using **Terraform**, move the EC2 instance into a private subnet behind an **Application Load Balancer (ALB)**, and store database credentials in **AWS Secrets Manager**.
+create database name;
+
+use name;
+
+create table tutorials_tbl(
+ tutorial_id INT NOT NULL AUTO_INCREMENT,
+ tutorial_title VARCHAR(100) NOT NULL,
+ tutorial_author VARCHAR(40) NOT NULL,
+ submission_date DATE,
+ PRIMARY KEY ( tutorial_id )
+);
+
+SHOW TABLES;
+
+DROP TABLE tutorials_tbl ;
